@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="padding: 4rem 0; text-align: center; max-width: 800px; margin: 0 auto;">
+    <h1 style="font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; background: linear-gradient(to right, #6366f1, #a855f7); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+        Trade Stocks with Cloud-Native Speed.
+    </h1>
+    <p style="font-size: 1.25rem; color: var(--text-muted); margin-bottom: 2.5rem;">
+        Next-gen trading platform built on AWS DynamoDB for real-time portfolio tracking and secure transaction execution.
+    </p>
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="{{ url_for('register') }}" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Get Started Free</a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline" style="padding: 1rem 2rem; font-size: 1.1rem;">Live Demo</a>
+    </div>
+</div>
+
+<div class="stat-grid" style="margin-top: 4rem;">
+    <div class="glass-card">
+        <h3 style="margin-bottom: 1rem;">Real-Time Data</h3>
+        <p style="color: var(--text-muted);">Instant market updates and trade execution powered by AWS.</p>
+    </div>
+    <div class="glass-card">
+        <h3 style="margin-bottom: 1rem;">Secure Portfolios</h3>
+        <p style="color: var(--text-muted);">Encrypted user data and high-availability storage via DynamoDB.</p>
+    </div>
+    <div class="glass-card">
+        <h3 style="margin-bottom: 1rem;">Global Markets</h3>
+        <p style="color: var(--text-muted);">Access thousands of stocks with zero commission fees.</p>
+    </div>
+</div>
+{% endblock %}

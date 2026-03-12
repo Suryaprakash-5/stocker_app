@@ -1,0 +1,82 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 2rem auto;">
+    <div class="glass-card">
+        <h2 style="margin-bottom: 2rem;">Execute Trade</h2>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 2rem; padding: 1.5rem; background: var(--glass); border-radius: 12px; border: 1px solid var(--glass-border);">
+            <div>
+                <p class="stat-label">Symbol</p>
+                <p style="font-size: 1.5rem; font-weight: 700;">{{ symbol }}</p>
+            </div>
+            <div style="text-align: right;">
+                <p class="stat-label">Current Price</p>
+                <p style="font-size: 1.5rem; font-weight: 700; color: var(--success);">${{ "{:,.2f}".format(price | float) }}</p>
+            </div>
+        </div>
+
+        <form action="{{ url_for('trade') }}" method="POST">
+            <input type="hidden" name="symbol" value="{{ symbol }}">
+            <input type="hidden" name="price" value="{{ price }}">
+            
+            <div class="form-group">
+                <label>Order Type</label>
+                <div style="display: flex; gap: 1rem; margin-top: 0.5rem;" id="order-type-toggle">
+                    <label style="flex: 1; cursor: pointer;">
+                        <input type="radio" name="order_type" value="BUY" checked style="display: none;" onchange="updateToggleStyles()">
+                        <div class="btn btn-outline" style="width: 100%; text-align: center; border-color: var(--success); color: var(--success);" id="buy-btn">BUY</div>
+                    </label>
+                    <label style="flex: 1; cursor: pointer;">
+                        <input type="radio" name="order_type" value="SELL" style="display: none;" onchange="updateToggleStyles()">
+                        <div class="btn btn-outline" style="width: 100%; text-align: center; border-color: var(--danger); color: var(--danger);" id="sell-btn">SELL</div>
+                    </label>
+                </div>
+            </div>
+
+<script>
+    function updateToggleStyles() {
+        const buyRadio = document.querySelector('input[value="BUY"]');
+        const sellRadio = document.querySelector('input[value="SELL"]');
+        const buyBtn = document.getElementById('buy-btn');
+        const sellBtn = document.getElementById('sell-btn');
+
+        if (buyRadio.checked) {
+            buyBtn.style.background = "var(--success)";
+            buyBtn.style.color = "white";
+            sellBtn.style.background = "transparent";
+            sellBtn.style.color = "var(--danger)";
+        } else {
+            sellBtn.style.background = "var(--danger)";
+            sellBtn.style.color = "white";
+            buyBtn.style.background = "transparent";
+            buyBtn.style.color = "var(--success)";
+        }
+    }
+    // Initialize
+    updateToggleStyles();
+</script>
+
+            <div class="form-group">
+                <label>Quantity</label>
+                <input type="number" name="quantity" class="form-control" required min="1" value="1" id="quantity_input" oninput="updateTotal()">
+            </div>
+
+            <div style="margin: 2rem 0; padding-top: 2rem; border-top: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                <p style="color: var(--text-muted);">Estimated Total</p>
+                <p id="estimated_total" style="font-size: 1.8rem; font-weight: 800; color: var(--primary);">${{ "{:,.2f}".format(price | float) }}</p>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">Place Order</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function updateTotal() {
+        const marketPrice = {{ price }};
+        const quantity = document.getElementById('quantity_input').value;
+        const total = marketPrice * (quantity || 0);
+        document.getElementById('estimated_total').innerText = '$' + total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+</script>
+{% endblock %}

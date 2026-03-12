@@ -1,0 +1,26 @@
+# Walkthrough - Running Stocker App
+
+I have successfully set up and started the Stocker application locally on your machine.
+
+## Accomplishments
+
+- **Dependency Installation**: Verified and installed all required packages using the [py](file:///d:/stocker_app/app.py) launcher.
+- **Server Execution**: Started the Flask development server.
+- **Mock Fallback**: Confirmed that the application correctly falls back to an in-memory [MockTable](file:///d:/stocker_app/aws/dynamo_client.py#8-45) when AWS credentials are not configured, allowing for full local testing.
+
+## Verification Results
+
+### Server Status
+The server is active and listening on:
+- `http://127.0.0.1:5000`
+
+### Logs
+```text
+AWS Credentials not found or invalid. Falling back to Local Mock: ...
+ * Serving Flask app 'app'
+ * Debug mode: on
+ * Running on http://127.0.0.1:5000
+```
+
+## Next Steps
+You can now open your browser and navigate to `http://127.0.0.1:5000` to interact with the app. You can register a new user, log in, and perform simulated stock trades.
